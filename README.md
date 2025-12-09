@@ -12,7 +12,7 @@ It's assumed that you have AWS access configured and your role perform kms:sign 
 In `hardhat.config.ts` do:
 
 ```
-import "@conduit-xyz/hardhat-gcp-kms-signer";
+import "@conduitxyz/hardhat-gcp-kms-signer";
 
 ...
 
@@ -47,7 +47,7 @@ On less crowded networks (such as Sepolia) there may be situations where automat
 set minimal values for them in config:
 
 ```
-import "@conduit-xyz/hardhat-gcp-kms-signer";
+import "@conduitxyz/hardhat-gcp-kms-signer";
 
 ...
 
