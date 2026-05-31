@@ -8,7 +8,7 @@ import { ProviderWrapperWithChainId } from "hardhat/internal/core/providers/chai
 import { EIP1193Provider, RequestArguments } from "hardhat/types";
 
 import { toHexString } from "./utils";
-import { assert } from "console";
+import assert from "assert";
 
 export class KMSSigner extends ProviderWrapperWithChainId {
   public kmsSigner: GcpKmsSigner;
@@ -84,9 +84,12 @@ export class KMSSigner extends ProviderWrapperWithChainId {
 
 function parseKmsKey(gcpKmsKeyName: string): GcpKmsSignerCredentials {
   let parts = gcpKmsKeyName.split("/");
-  assert(gcpKmsKeyName, "gcpKmsKeyName is missing.")
-  assert(parts.length === 10, `Incorrect gcp kms key format: ${gcpKmsKeyName}. ` +
-    `Expected: projects/<projectId>/locations/<locationId>/keyRings/<keyRingId>/cryptoKeys/<keyId>/cryptoKeyVersions/<keyVersion>`);
+  assert(gcpKmsKeyName, "gcpKmsKeyName is missing.");
+  assert(
+    parts.length === 10,
+    `Incorrect gcp kms key format: ${gcpKmsKeyName}. ` +
+      `Expected: projects/<projectId>/locations/<locationId>/keyRings/<keyRingId>/cryptoKeys/<keyId>/cryptoKeyVersions/<keyVersion>`
+  );
   return {
     projectId: parts[1], // your project id in gcp
     locationId: parts[3], // the location where your key ring was created
